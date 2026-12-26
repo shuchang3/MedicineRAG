@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js
+node_modules/
+dist/
+.vite/
+
+# 本地模型
+models/
+weights/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# 数据库
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# 原始病例数据
+evals/raw/
+evals/review/
+evals/datasets/cases_corpus.jsonl
+evals/datasets/case_questions.jsonl
+evals/datasets/corpus.jsonl
+evals/datasets/questions.jsonl
+
+# 日志
+logs/
+*.log
+
+# 系统文件
+*Zone.Identifier
+.DS_Store
+.idea/
+.vscode/

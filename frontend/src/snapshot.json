@@ -1,0 +1,460 @@
+{
+  "docs": [
+    {
+      "id": "knowledge_001",
+      "title": "感冒",
+      "text": "普通感冒是一种由病毒引起的上呼吸道感染，常见表现包括鼻塞、流鼻涕、咳嗽、打喷嚏及咽喉疼痛。",
+      "url": "https://www.cdc.gov/common-cold/about/"
+    },
+    {
+      "id": "knowledge_002",
+      "title": "高血压",
+      "text": "多数高血压患者没有明显症状，仅凭身体感觉无法判断血压是否正常，需要通过血压测量及专业评估进行判断。",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    },
+    {
+      "id": "knowledge_003",
+      "title": "抑郁症",
+      "text": "抑郁症的核心表现包括持续的情绪低落，或者对原本感兴趣的活动失去兴趣和愉悦感，与日常短暂的情绪波动不同。",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/depression"
+    },
+    {
+      "id": "p6_01",
+      "title": "哮喘",
+      "text": "哮喘是一种慢性肺部疾病，气道发炎及周围肌肉收紧会使呼吸更费力。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma"
+    },
+    {
+      "id": "p6_02",
+      "title": "哮喘",
+      "text": "哮喘的表现包括胸闷、喘鸣或咳嗽，也可能出现气短，症状可间歇出现。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma"
+    },
+    {
+      "id": "p6_03",
+      "title": "哮喘",
+      "text": "哮喘发作的诱因因人而异，可能包括吸入烟雾、灰尘、花粉或接触动物皮毛。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma"
+    },
+    {
+      "id": "p6_04",
+      "title": "哮喘",
+      "text": "哮喘控制不佳时可能影响睡眠，白天也可能疲惫、难以集中注意力。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma"
+    },
+    {
+      "id": "p6_05",
+      "title": "糖尿病",
+      "text": "糖尿病是一种慢性疾病，涉及胰岛素分泌不足或机体不能有效利用胰岛素。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes"
+    },
+    {
+      "id": "p6_06",
+      "title": "糖尿病",
+      "text": "糖尿病的表现包括口渴、排尿增多、视物模糊、疲倦或非主动减重。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes"
+    },
+    {
+      "id": "p6_07",
+      "title": "糖尿病",
+      "text": "糖尿病的并发症可涉及多种器官，患者发生肾衰竭、心肌梗死或卒中的风险升高。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes"
+    },
+    {
+      "id": "p6_08",
+      "title": "糖尿病",
+      "text": "预防或延缓2型糖尿病发生的措施包括规律运动、健康饮食、维持正常体重和不用烟草。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes"
+    },
+    {
+      "id": "p6_09",
+      "title": "慢阻肺",
+      "text": "慢性阻塞性肺病（慢阻肺）是一种使气流受限、影响呼吸的肺部疾病。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)"
+    },
+    {
+      "id": "p6_10",
+      "title": "慢阻肺",
+      "text": "慢阻肺常见表现包括气短、长期咳嗽和疲乏，有些人还会咳痰。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)"
+    },
+    {
+      "id": "p6_11",
+      "title": "慢阻肺",
+      "text": "慢阻肺的常见病因包括吸烟和空气污染，室内空气污染也值得关注。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)"
+    },
+    {
+      "id": "p6_12",
+      "title": "慢阻肺",
+      "text": "慢阻肺患者发生肺部感染、心脏问题或肺癌的风险较高。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)"
+    },
+    {
+      "id": "p6_13",
+      "title": "流感",
+      "text": "季节性流感是一种由流感病毒导致的急性呼吸道感染。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)"
+    },
+    {
+      "id": "p6_14",
+      "title": "流感",
+      "text": "流感的症状包括突然发热、咳嗽、乏力、咽痛和全身酸痛。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)"
+    },
+    {
+      "id": "p6_15",
+      "title": "流感",
+      "text": "流感的潜伏期通常为1至4天，即从感染到出现症状的时间。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)"
+    },
+    {
+      "id": "p6_16",
+      "title": "流感",
+      "text": "流感可在感染者咳嗽或打喷嚏时传播，接种流感疫苗是重要的预防手段。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)"
+    },
+    {
+      "id": "p6_17",
+      "title": "高血压",
+      "text": "高血压的风险因素包括高盐饮食、体重超标、运动不足、过量饮酒以及遗传因素。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension"
+    },
+    {
+      "id": "p6_18",
+      "title": "抑郁症",
+      "text": "抑郁症可能影响学习、工作和人际关系，也会给家庭生活带来困难。",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/depression"
+    }
+  ],
+  "runs": [
+    {
+      "question": "普通感冒一般会有哪些症状？",
+      "scenario": "normal",
+      "answer": "普通感冒常见表现包括鼻塞、流鼻涕、咳嗽、打喷嚏及咽喉疼痛[S1]。",
+      "cited": [
+        "knowledge_001"
+      ],
+      "status": "answered",
+      "ms": 1796,
+      "rounds": [
+        {
+          "strategy": "keyword",
+          "docs": [
+            "knowledge_001",
+            "knowledge_002"
+          ],
+          "missing": 0,
+          "ms": 36
+        }
+      ],
+      "calls": [
+        {
+          "stage": "grade",
+          "ms": 598
+        },
+        {
+          "stage": "generate",
+          "ms": 586
+        },
+        {
+          "stage": "verify",
+          "ms": 546
+        }
+      ]
+    },
+    {
+      "question": "普通感冒一般会有哪些症状？",
+      "scenario": "withheld",
+      "answer": "",
+      "cited": [],
+      "status": "no_answer",
+      "ms": 2034,
+      "rounds": [
+        {
+          "strategy": "keyword",
+          "docs": [
+            "knowledge_002"
+          ],
+          "missing": 1,
+          "ms": 39
+        },
+        {
+          "strategy": "hybrid",
+          "docs": [
+            "knowledge_002",
+            "knowledge_003"
+          ],
+          "missing": 1,
+          "ms": 349
+        }
+      ],
+      "calls": [
+        {
+          "stage": "grade",
+          "ms": 953
+        },
+        {
+          "stage": "grade",
+          "ms": 666
+        }
+      ]
+    },
+    {
+      "question": "普通感冒一般会有哪些症状？",
+      "scenario": "narrow",
+      "answer": "普通感冒常见表现包括鼻塞、流鼻涕、咳嗽、打喷嚏及咽喉疼痛[S1]。",
+      "cited": [
+        "knowledge_001"
+      ],
+      "status": "answered",
+      "ms": 3853,
+      "rounds": [
+        {
+          "strategy": "keyword",
+          "docs": [
+            "knowledge_002"
+          ],
+          "missing": 1,
+          "ms": 34
+        },
+        {
+          "strategy": "hybrid",
+          "docs": [
+            "knowledge_001",
+            "knowledge_002",
+            "knowledge_003"
+          ],
+          "missing": 0,
+          "ms": 328
+        }
+      ],
+      "calls": [
+        {
+          "stage": "grade",
+          "ms": 741
+        },
+        {
+          "stage": "grade",
+          "ms": 1081
+        },
+        {
+          "stage": "generate",
+          "ms": 811
+        },
+        {
+          "stage": "verify",
+          "ms": 821
+        }
+      ]
+    },
+    {
+      "question": "如果身体没有不舒服，是不是就说明没有高血压？",
+      "scenario": "normal",
+      "answer": "身体没有不舒服不能说明没有高血压[S1]。",
+      "cited": [
+        "knowledge_002"
+      ],
+      "status": "answered",
+      "ms": 2207,
+      "rounds": [
+        {
+          "strategy": "hybrid",
+          "docs": [
+            "knowledge_002",
+            "knowledge_003",
+            "knowledge_001"
+          ],
+          "missing": 0,
+          "ms": 374
+        }
+      ],
+      "calls": [
+        {
+          "stage": "grade",
+          "ms": 619
+        },
+        {
+          "stage": "generate",
+          "ms": 517
+        },
+        {
+          "stage": "verify",
+          "ms": 667
+        }
+      ]
+    },
+    {
+      "question": "如果身体没有不舒服，是不是就说明没有高血压？",
+      "scenario": "withheld",
+      "answer": "",
+      "cited": [],
+      "status": "no_answer",
+      "ms": 2308,
+      "rounds": [
+        {
+          "strategy": "hybrid",
+          "docs": [
+            "knowledge_003",
+            "knowledge_001"
+          ],
+          "missing": 1,
+          "ms": 384
+        },
+        {
+          "strategy": "hybrid",
+          "docs": [
+            "knowledge_003",
+            "knowledge_001"
+          ],
+          "missing": 1,
+          "ms": 439
+        }
+      ],
+      "calls": [
+        {
+          "stage": "grade",
+          "ms": 492
+        },
+        {
+          "stage": "grade",
+          "ms": 964
+        }
+      ]
+    },
+    {
+      "question": "抑郁症的核心情绪表现有哪些？",
+      "scenario": "normal",
+      "answer": "抑郁症的核心情绪表现包括持续的情绪低落，或对原本感兴趣的活动失去兴趣和愉悦感[S1]。",
+      "cited": [
+        "knowledge_003"
+      ],
+      "status": "answered",
+      "ms": 1594,
+      "rounds": [
+        {
+          "strategy": "keyword",
+          "docs": [
+            "knowledge_003",
+            "knowledge_001"
+          ],
+          "missing": 0,
+          "ms": 35
+        }
+      ],
+      "calls": [
+        {
+          "stage": "grade",
+          "ms": 530
+        },
+        {
+          "stage": "generate",
+          "ms": 539
+        },
+        {
+          "stage": "verify",
+          "ms": 465
+        }
+      ]
+    },
+    {
+      "question": "抑郁症的核心情绪表现有哪些？",
+      "scenario": "withheld",
+      "answer": "",
+      "cited": [],
+      "status": "no_answer",
+      "ms": 1921,
+      "rounds": [
+        {
+          "strategy": "keyword",
+          "docs": [
+            "knowledge_001"
+          ],
+          "missing": 1,
+          "ms": 36
+        },
+        {
+          "strategy": "hybrid",
+          "docs": [
+            "knowledge_001",
+            "knowledge_002"
+          ],
+          "missing": 1,
+          "ms": 346
+        }
+      ],
+      "calls": [
+        {
+          "stage": "grade",
+          "ms": 981
+        },
+        {
+          "stage": "grade",
+          "ms": 532
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "subset": "all",
+      "arm": "P5",
+      "n": 72.0,
+      "correct": 31.0,
+      "hit1": 0.82759,
+      "rr5": 0.89856,
+      "avg_total_ms": 513.01289,
+      "recall5": 0.99138
+    },
+    {
+      "subset": "all",
+      "arm": "P6",
+      "n": 72.0,
+      "correct": 65.0,
+      "hit1": 0.82759,
+      "rr5": 0.90374,
+      "avg_total_ms": 559.18574,
+      "recall5": 1.0
+    },
+    {
+      "subset": "all",
+      "arm": "P6R",
+      "n": 72.0,
+      "correct": 65.0,
+      "hit1": 0.96552,
+      "rr5": 0.98276,
+      "avg_total_ms": 3652.4861,
+      "recall5": 1.0
+    },
+    {
+      "subset": "challenge",
+      "arm": "P5",
+      "n": 12.0,
+      "correct": 3.0,
+      "hit1": 0.77778,
+      "rr5": 0.85185,
+      "avg_total_ms": 543.63333,
+      "recall5": 0.94444
+    },
+    {
+      "subset": "challenge",
+      "arm": "P6",
+      "n": 12.0,
+      "correct": 5.0,
+      "hit1": 0.77778,
+      "rr5": 0.85185,
+      "avg_total_ms": 574.58608,
+      "recall5": 1.0
+    },
+    {
+      "subset": "challenge",
+      "arm": "P6R",
+      "n": 12.0,
+      "correct": 5.0,
+      "hit1": 0.88889,
+      "rr5": 0.94444,
+      "avg_total_ms": 3443.96267,
+      "recall5": 1.0
+    }
+  ]
+}

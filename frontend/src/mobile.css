@@ -1,0 +1,100 @@
+@media(max-width:1000px) {
+  .wrap {width:95%}
+  .bar {gap:24px}
+  nav {gap:3px}
+  nav button {padding:10px 12px}
+  .tools {gap:10px}
+  .desk {grid-template-columns:minmax(0,1fr) 326px}
+  .chat,.trace {padding:20px}
+  .response {padding-left:0}
+  .library {grid-template-columns:repeat(2,1fr)}
+  .explorer {padding:24px}
+  .controls {gap:10px}
+  .actions {gap:6px}
+  .timeline button {gap:9px}
+}
+@media(max-width:800px) {
+  .desk {grid-template-columns:100%}
+  .wrap {width:min(94%,690px)}
+  .bar {height:auto;flex-wrap:wrap;gap:12px;padding:14px 0 10px}
+  nav {order:3;flex-basis:100%;justify-content:space-between;gap:5px}
+  nav button {flex:1}
+  .trace {border:0;border-top:1px solid var(--line);border-radius:0 0 20px 20px}
+  .timeline {margin-block:14px}
+  .conversation {padding:28px 0}
+  .assistant {margin-top:24px}
+  .chat {padding-bottom:12px}
+  main.wrap {margin-top:16px}
+  .bench {gap:10px}
+  .bench>div {padding:12px}
+  .bench .row {flex-wrap:wrap;gap:4px}
+  .bench span {font-size:17px}
+  .heading .search {width:100%;margin:6px 0 0}
+}
+@media(max-width:550px) {
+  .brand {font-size:18px;gap:6px}
+  .brand img {width:28px;height:28px}
+  .bar {gap:10px}
+  .tools {gap:5px}
+  .mode {padding:7px 9px;font-size:12px;gap:5px}
+  .icon.hint {min-width:25px}
+  nav button {font-size:14px;padding:9px 0;gap:6px}
+  h1,h2 {font-size:16px}
+  .section-head {gap:6px}
+  .chat,.trace,.explorer,.modal {padding:16px}
+  .scenario {padding-left:8px;font-size:12px;margin:0}
+  .secondary {padding:7px 9px;font-size:13px;gap:4px}
+  .question {gap:8px}
+  .question p {padding:11px 14px;font-size:15px}
+  .avatar {width:32px;height:32px}
+  .assistant {gap:8px}
+  .assistant strong {font-size:16px}
+  .answer {font-size:16px;line-height:1.9}
+  .conversation {padding:20px 0}
+  .source {margin-top:15px}
+  .source-title {gap:6px;padding:12px}
+  .quote {padding:0 12px 12px}
+  .source-title .end {font-size:12px}
+  blockquote {font-size:14px;padding:8px 10px}
+  .summary .numeric {font-size:12px}
+  .summary b {padding:0}
+  .dock {padding-top:14px}
+  .controls {flex-direction:column;align-items:stretch;gap:14px}
+  .summary {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .summary .row {font-size:13px}
+  .summary .numeric {margin-top:0}
+  .actions {gap:12px}
+  .actions .primary {flex:1}
+  .library,.bench {grid-template-columns:1fr;gap:12px}
+  .library article {padding:16px}
+  .filters {gap:4px}
+  .filters button {font-size:13px;padding:7px 10px}
+  .heading h1 {font-size:17px}
+  .heading .filters {margin-left:0;width:100%}
+  td,th {font-size:12px;padding:11px 0;white-space:nowrap}
+  .compose {flex-wrap:wrap}
+  .compose select {flex-basis:100%;font-size:14px}
+  .detail {padding:14px}
+  .detail p {font-size:13px}
+  .option.case {padding:10px;font-size:13px;gap:6px}
+}
+@media(max-width:370px) {
+  .section-head>.teal {display:none}
+  .tools {gap:2px}
+  .detail .mini {gap:0}
+  .detail .mini button {min-width:22px}
+  .detail .muted {font-size:11px}
+  .brand {font-size:17px}
+  .summary {gap:6px}
+  .scenario {font-size:11px}
+  .source-title>.teal {display:none}
+  nav button {font-size:13px}
+}
+@media(pointer:coarse) {
+  .mini button,.evidence button,.icon,.filters button,.mode,nav button,.secondary,.speed select {min-height:40px}
+  .mini button {min-width:32px}
+  .citation {padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce) {
+  * {transition:none!important;animation:none!important}
+}
