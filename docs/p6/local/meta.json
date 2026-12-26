@@ -1,0 +1,23 @@
+{
+  "jobs": 216,
+  "repeat": 1,
+  "corpus_sha256": "f20fbe3a974342f13b54c24fa29cbd9fa5a6803ae1bb813b45d9fe20483e9dc3",
+  "questions_sha256": "d2158a7da0981d63969e97c923680c10ba8ffa0bf42b04eda3274ed99cec13ae",
+  "index": "bge-m3-local-v1:fp32:normalized:max512:chunk384:overlap64:v1",
+  "collection": "knowledge_p6_local",
+  "warmup_ms": {
+    "hybrid": 32731.721,
+    "rerank": 17268.665
+  },
+  "reranker": "bge-reranker-v2-m3",
+  "top_k": 5,
+  "challenge_sha256": "59dc4d98662cbe48c5fa8cd1c50051fb8ac1bd2e4d51f3b407e33718f4fbf5f8",
+  "code": {
+    "rag/agentic/p6_local.py": "6014387c100c9935aab184e721491e8abf948ad3d6c07d06bc96078388a2fd46",
+    "rag/agentic/expanded.py": "cc8ce9070ff15f3d770bd970c7aef66f6c202f9edb54121805bc9db294d0fd05",
+    "rag/agentic/policy.py": "cbf179a9f7c7b13ff625df142ac2749760f48023fe2d68f75d6dea0492078b11",
+    "rag/agentic/nodes.py": "afdc4ac97cd153b4975fbedc41f75dd7193aae16d77c425b438d9bfb00a28964",
+    "rag/reranker.py": "bb7473298c033e3445fc093d3091bbe39a8c5dbb92f63999e1ff837026dfd461",
+    "evals/run_p6.py": "4188827b07343633999b092929711f1a70f6a5bf41a1b0b7722f99027d058764"
+  }
+}

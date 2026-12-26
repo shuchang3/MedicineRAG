@@ -1,0 +1,6 @@
+﻿scenario,subset,arm,n,answerable,unanswerable,answered,correct,positive_ok,correct_refusal,false_refusal,wrong_answer,errors,first_all,final_all,hit1,recall5,rr5,citation_precision,citation_recall,points_hit,points,retried,rescued,retry_missing_gold,dense_runs,calls,grade,generate,verify,avg_first_token_ms,avg_retrieval_ms,avg_total_ms,p50_ms,p95_ms,ndcg5,avg_rerank_ms,reranked,candidates_scored
+normal,all,G,3,3,0,3,3,3,0,0,0,0,3,3,1,1.0,1.0,1.0,1.0,10,10,0,0,0,1,9,3,3,3,2235.17967,401.85333,3236.22533,3221.994,3395.037,1.0,0,0,0
+normal,all,P5,3,3,0,3,3,3,0,0,0,0,3,3,1,1.0,1.0,1.0,1.0,8,10,0,0,0,1,9,3,3,3,2763.02967,212.21067,3694.67867,3181.594,5352.878,1.0,0,0,0
+normal,all,P6,3,3,0,3,3,3,0,0,0,0,3,3,1,1.0,1.0,1.0,1.0,10,10,0,0,0,1,9,3,3,3,1801.95233,249.77033,2893.15633,2899.342,3032.415,1.0,0,0,0
+withheld,all,P5,3,0,3,0,3,0,3,0,0,0,0,0,,,,,,0,0,3,0,0,4,6,6,0,0,,994.69233,2571.538,2458.61,2955.481,,0,0,0
+withheld,all,P6,3,0,3,0,3,0,3,0,0,0,0,0,,,,,,0,0,3,0,0,4,6,6,0,0,,796.21233,2752.15467,2582.523,3519.647,,0,0,0

@@ -28,6 +28,7 @@ weights/
 
 # 数据库
 *.sql
+!deploy/init.sql
 *.db
 *.sqlite
 *.sqlite3
@@ -39,6 +40,21 @@ evals/datasets/cases_corpus.jsonl
 evals/datasets/case_questions.jsonl
 evals/datasets/corpus.jsonl
 evals/datasets/questions.jsonl
+evals/results/
+evals/datasets/*
+!evals/datasets/generation_questions.jsonl
+!evals/datasets/knowledge_corpus.jsonl
+!evals/datasets/p5_local.jsonl
+!evals/datasets/p6_corpus.jsonl
+!evals/datasets/p6_questions.jsonl
+!evals/datasets/p6_challenge.jsonl
+*.dump
+*.bak
+*.pkl
+*.joblib
+.envrc
+.coverage
+.ruff_cache/
 
 # 日志
 logs/

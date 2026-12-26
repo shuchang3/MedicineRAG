@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>医疗 RAG 智能助手</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #f2f6f8;
+            color: #243744;
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            padding: 30px 16px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            border: 1px solid #dce5eb;
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        h1 { margin: 0 0 8px; }
+
+        .subtitle {
+            color: #657986;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        #chat {
+            min-height: 320px;
+            max-height: 650px;
+            overflow-y: auto;
+            border-top: 1px solid #e3e9ed;
+            padding: 20px 0;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 12px;
+            margin: 12px 0;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .user {
+            background: #e2edf8;
+            margin-left: 12%;
+        }
+
+        .assistant {
+            background: #edf4f1;
+            margin-right: 8%;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd8df;
+            border-radius: 10px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        button {
+            background: #286e65;
+            color: white;
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 24px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: default;
+        }
+
+        #status {
+            color: #657986;
+            font-size: 13px;
+            margin: 12px 0;
+        }
+
+        details {
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #d7e2e8;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        summary {
+            color: #286e65;
+            cursor: pointer;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #657986;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <h1>医疗知识智能助手</h1>
+
+    <div class="subtitle">
+        BGE-M3 · Hybrid Search · DeepSeek · RAG
+    </div>
+
+    <div id="chat"></div>
+
+    <textarea id="question" rows="3"
+        placeholder="请输入已审核的公开医学问题"></textarea>
+
+    <p>
+        <label>
+            <input type="checkbox" id="publicOnly">
+            确认仅使用公开医学知识或模拟数据，
+            不包含真实患者隐私。
+        </label>
+    </p>
+
+    <button id="send" disabled>发送消息</button>
+
+    <div id="status">正在连接 WebSocket……</div>
+
+    <p class="disclaimer">
+        本系统仅供教学开发与医学知识学习，
+        不用于临床诊断、处方或紧急医疗决策。
+    </p>
+
+</main>
+
+<script>
+
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("question");
+    const send = document.getElementById("send");
+    const status = document.getElementById("status");
+
+    const protocol =
+        location.protocol === "https:"
+            ? "wss:" : "ws:";
+
+    const ws = new WebSocket(
+        `${protocol}//${location.host}/ws/rag`
+    );
+
+    let reply = null;
+    let receivedLength = 0;
+
+    function addMessage(text, role) {
+
+        const node = document.createElement("div");
+
+        node.className = `message ${role}`;
+        node.textContent = text;
+
+        chat.appendChild(node);
+        chat.scrollTop = chat.scrollHeight;
+
+        return node;
+    }
+
+    ws.onopen = () => {
+        status.textContent = "WebSocket 已连接";
+        send.disabled = false;
+    };
+
+    ws.onmessage = (event) => {
+
+        const data = JSON.parse(event.data);
+
+        if (data.type === "status") {
+            status.textContent = data.message;
+        }
+
+        if (data.type === "delta") {
+
+            receivedLength += data.text.length;
+
+            // 医疗场景先不展示未经检查的草稿
+            status.textContent =
+                `正在流式生成，已接收 ${receivedLength} 个字符……`;
+        }
+
+        if (data.type === "done") {
+
+            // 使用通过后处理的正式结果
+            reply.textContent = data.answer;
+
+            for (const citation of data.citations) {
+
+                const details =
+                    document.createElement("details");
+
+                const summary =
+                    document.createElement("summary");
+
+                summary.textContent =
+                    `[${citation.citation_id}] ${citation.doc_id}`;
+
+                const content =
+                    document.createElement("p");
+
+                content.textContent =
+                    citation.text;
+
+                const source =
+                    document.createElement("p");
+
+                source.textContent =
+                    "来源：" + citation.source_ref;
+
+                details.append(
+                    summary, content, source
+                );
+
+                reply.appendChild(details);
+            }
+
+            const disclaimer =
+                document.createElement("p");
+
+            disclaimer.className = "disclaimer";
+
+            disclaimer.textContent =
+                data.disclaimer;
+
+            reply.appendChild(disclaimer);
+
+            status.textContent =
+                `状态：${data.status} · ` +
+                `检索：${data.retrieval_seconds.toFixed(2)}s · ` +
+                `总耗时：${data.total_seconds.toFixed(2)}s`;
+
+            send.disabled = false;
+        }
+
+        if (data.type === "error") {
+
+            reply.textContent = data.message;
+
+            status.textContent =
+                data.error_type || "请求失败";
+
+            send.disabled = false;
+        }
+
+        chat.scrollTop = chat.scrollHeight;
+    };
+
+    ws.onclose = () => {
+
+        status.textContent =
+            "WebSocket 已断开，请刷新页面重新连接。";
+
+        send.disabled = true;
+    };
+
+    ws.onerror = () => {
+        status.textContent = "WebSocket 连接异常";
+    };
+
+    send.onclick = () => {
+
+        const question = input.value.trim();
+
+        if (
+            !question ||
+            ws.readyState !== WebSocket.OPEN
+        ) return;
+
+        addMessage(question, "user");
+
+        reply = addMessage(
+            "正在处理问题……",
+            "assistant"
+        );
+
+        receivedLength = 0;
+
+        send.disabled = true;
+        input.value = "";
+
+        ws.send(JSON.stringify({
+            question: question,
+            public_only:
+                document.getElementById("publicOnly").checked
+        }));
+    };
+
+</script>
+
+</body>
+</html>

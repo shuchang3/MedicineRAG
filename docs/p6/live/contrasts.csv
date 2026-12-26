@@ -1,0 +1,5 @@
+﻿scenario,from,to,pairs,gains,losses,delta_calls,delta_generate,delta_hit1,delta_recall5,delta_retrieval_ms,delta_total_ms
+normal,P5,P6,3,0,0,0,0,0,0.0,37.55967,-801.52233
+normal,P5,G,3,0,0,0,0,0,0.0,189.64267,-458.45333
+normal,G,P6,3,0,0,0,0,0,0.0,-152.083,-343.069
+withheld,P5,P6,3,0,0,0,0,,,-198.48,180.61667

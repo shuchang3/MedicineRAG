@@ -1,0 +1,4 @@
+
+{"query_id":"q_gen_001","question":"普通感冒一般会有哪些症状？","answer_points":["鼻塞","流鼻涕","咳嗽","打喷嚏","咽喉疼痛"],"relevant_doc_ids":["knowledge_001"],"category":"knowledge","split":"dev","external_api_allowed":true}
+{"query_id":"q_gen_002","question":"如果身体没有不舒服，是不是就说明没有高血压？","answer_points":["没有症状不能排除高血压","需要测量血压","必要时接受专业评估"],"relevant_doc_ids":["knowledge_002"],"category":"knowledge","split":"dev","external_api_allowed":true}
+{"query_id":"q_gen_003","question":"抑郁症的核心情绪表现有哪些？","answer_points":["持续情绪低落","兴趣或愉悦感下降"],"relevant_doc_ids":["knowledge_003"],"category":"knowledge","split":"dev","external_api_allowed":true}

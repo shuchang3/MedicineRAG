@@ -1,0 +1,14 @@
+{
+  "jobs": 180,
+  "repeat": 1,
+  "corpus_sha256": "f20fbe3a974342f13b54c24fa29cbd9fa5a6803ae1bb813b45d9fe20483e9dc3",
+  "questions_sha256": "d2158a7da0981d63969e97c923680c10ba8ffa0bf42b04eda3274ed99cec13ae",
+  "index": "bge-m3-local-v1:fp32:normalized:max512:chunk384:overlap64:v1",
+  "collection": "knowledge_p6_local",
+  "warmup_ms": {
+    "hybrid": 21874.813,
+    "rerank": 16398.821
+  },
+  "reranker": "bge-reranker-v2-m3",
+  "top_k": 5
+}

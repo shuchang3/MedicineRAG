@@ -1,0 +1,33 @@
+{
+  "suite": "local",
+  "repeat": 2,
+  "jobs": 360,
+  "utc": "2026-12-24T05:30:08.871510+00:00",
+  "index": "bge-m3-local-v1:fp32:normalized:max512:chunk384:overlap64:v1",
+  "warmup_ms": 18651.99,
+  "model": "P2 local rules",
+  "top_k": 5,
+  "collection": "knowledge_v1",
+  "corpus_sha256": "f1826ede0246f5f0e3f0e53c898085b6b967a9a1363bbd7ddbc8f4b41a4c6721",
+  "questions_sha256": "9623aa963a29fabd16c24fc91ca05ab5009f30d226b17433e1ae192766f36dfd",
+  "code": {
+    "rag/agentic/__init__.py": "b628586c1b3819b305e68816ff7400c3702e775dec6d11d33f53deff98ded446",
+    "rag/agentic/chains.py": "f7175fda4d0bf10b95a33a30fe500ab104f29c451a75570404541435fbe84e2f",
+    "rag/agentic/deepseek_demo.py": "ad3457743a9556673ff5825a8bd52326272bcbc7ea4a51a0267f99a0390a7590",
+    "rag/agentic/demo.py": "74d5f7d0e480d966fc6fdd4af7b23167740e7e98c24554fa7567c4a73c220637",
+    "rag/agentic/graph.py": "7e87a01e6c47cdbf5d0998f237ecce1ae8a70aed2ed580edbe7f1589e92d8f08",
+    "rag/agentic/local_demo.py": "106b29183c27bf2c9186661f73ea6e1111c376b7e18d9c49669b88cb5f5b12b4",
+    "rag/agentic/nodes.py": "afdc4ac97cd153b4975fbedc41f75dd7193aae16d77c425b438d9bfb00a28964",
+    "rag/agentic/policy.py": "cbf179a9f7c7b13ff625df142ac2749760f48023fe2d68f75d6dea0492078b11",
+    "rag/agentic/retrieval.py": "095b372969b1c1cef224600ca46089f879393a387de8b510147ec7be621d752d",
+    "rag/agentic/schemas.py": "68ef0f58da6ae4f9c22b69193bee6c3606550ce823795dc516dc4941d6e0be36",
+    "rag/agentic/state.py": "df6afd76c38698e8cdff78e7f49715c22c8ee276fe52f852a5848ae67b5a36a2",
+    "rag/agentic/verification.py": "6cf171269b8aeb55a9f5ff997f4bcf7db2054c48cb49327913872ea75f4973f2",
+    "rag/agentic/workflow.py": "2a101961cbadfa39b4ff93a5c2f1cd50b1ab955c245facaf2b775100f5ff6537",
+    "rag/generation.py": "0fd9605aafd31e24bb046d86a9a67cd9e687014709eca4013d0569c38f354f07",
+    "rag/service.py": "56c7d04a3156e3911899b33170d013cecfbb058e686aab3b1154b56b382fb72b",
+    "rag/query_rewrite.py": "810dc7929914f7ec918c8ea1582f0d1bd99077a6ee8290aacd954f5cae7810b3",
+    "evals/p5_experiments.py": "f7aa628f617db5493fe0dbd20bf95f12143a9bf9da3276cbfd3071cb1ae92d25",
+    "evals/run_agentic_rag.py": "9347347f121a2449004e7b09bd62b00b640749222234e5b81dfc82fa8c38bca0"
+  }
+}

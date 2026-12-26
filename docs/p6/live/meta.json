@@ -1,0 +1,11 @@
+{
+  "jobs": 15,
+  "repeat": 1,
+  "model": "deepseek-flash",
+  "collection": "knowledge_v1",
+  "index": "bge-m3-local-v1:fp32:normalized:max512:chunk384:overlap64:v1",
+  "top_k": 5,
+  "warmup_ms": 131346.841,
+  "corpus_sha256": "f1826ede0246f5f0e3f0e53c898085b6b967a9a1363bbd7ddbc8f4b41a4c6721",
+  "questions_sha256": "887a2210859db87282d82459ccd1d1c0da55a49bf5daf2820e151a9c7ca60ca9"
+}

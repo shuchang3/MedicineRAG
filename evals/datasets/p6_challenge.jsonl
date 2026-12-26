@@ -1,0 +1,12 @@
+{"query_id":"challenge_1","question":"得了流感，通常隔几天才会发病？","relevant_doc_ids":["p6_15"],"category":"single","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_2","question":"慢阻肺和吸烟、空气污染有关系么？","relevant_doc_ids":["p6_11"],"category":"single","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_3","question":"血压偏高却没什么感觉，这种情况有可能吗？","relevant_doc_ids":["knowledge_002"],"category":"single","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_4","question":"哮喘会影响夜间睡眠吗？","relevant_doc_ids":["p6_04"],"category":"single","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_5","question":"流感有哪些表现，平时要怎么预防？","relevant_doc_ids":["p6_14","p6_16"],"category":"multi","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_6","question":"糖尿病患者容易出现哪些健康问题？","relevant_doc_ids":["p6_07"],"category":"single","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_7","question":"抑郁症会影响工作和人际交往吗？","relevant_doc_ids":["p6_18"],"category":"single","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_8","question":"伤风与季节性流感的表现各是什么？","relevant_doc_ids":["knowledge_001","p6_14"],"category":"multi","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_9","question":"能列举哮喘和糖尿病各自的常见症状吗？","relevant_doc_ids":["p6_02","p6_06"],"category":"multi","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_10","question":"哮喘的症状和全国患病率分别是什么？","relevant_doc_ids":[],"category":"missing","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_11","question":"流感和水痘各自的潜伏期是多长？","relevant_doc_ids":[],"category":"missing","split":"challenge","external_api_allowed":false}
+{"query_id":"challenge_12","question":"慢阻肺患者应该如何安排康复训练？","relevant_doc_ids":[],"category":"missing","split":"challenge","external_api_allowed":false}

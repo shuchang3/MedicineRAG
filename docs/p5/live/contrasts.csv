@@ -1,0 +1,10 @@
+﻿scenario,from,to,pairs,gains,losses,delta_calls,delta_generate,delta_hit1,delta_recall5,delta_retrieval_ms,delta_total_ms
+narrow,D0,D,1,1,0,3,1,1,1.0,328.928,3182.882
+narrow,D0,R,1,1,0,3,1,1,1.0,342.792,2661.54
+narrow,R,D,1,0,0,0,0,0,0.0,-13.864,521.342
+normal,A,D,3,0,0,6,0,0,0.0,-234.07433,750.31733
+normal,V,B,3,0,0,3,0,0,0.0,-78.63867,484.42567
+normal,B,C,3,0,0,0,0,0,0.0,79.574,116.08467
+normal,C,D,3,0,0,0,0,0,0.0,-338.52067,-1309.19667
+withheld,A,D,3,0,0,3,-3,,,106.18067,1156.72667
+withheld,V,B,3,0,0,0,-3,,,-19.12533,32.38067
