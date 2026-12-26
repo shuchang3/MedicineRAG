@@ -1,13 +1,16 @@
 """HTTP/WS transport tests, plus an opt-in live Agent round trip."""
 import json
 import os
+import socket
 import threading
+import time
 import unittest
 from contextlib import contextmanager
 from unittest.mock import Mock
 
 from websockets.sync.client import connect
-from werkzeug.serving import make_server
+import uvicorn
+from fastapi.testclient import TestClient
 
 from api.server import create_app
 from agent.service import AgentService
@@ -15,16 +18,27 @@ from agent.tools.rag_tools import RAGTools
 
 
 @contextmanager
-def running(service):
-    server = make_server("127.0.0.1", 0, create_app(service), threaded=True)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        yield f"ws://127.0.0.1:{server.server_port}/ws/rag"
-    finally:
-        server.shutdown()
-        thread.join()
-        server.server_close()
+def running(service, **kwargs):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+        config = uvicorn.Config(create_app(service, **kwargs), ws="websockets-sansio",
+                                log_config=None, access_log=False, ws_max_size=8192)
+        server = uvicorn.Server(config)
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+        thread.start()
+        try:
+            deadline = time.monotonic() + 10
+            while not server.started:
+                if not thread.is_alive() or time.monotonic() > deadline:
+                    raise RuntimeError("ASGI startup failed")
+                time.sleep(0.01)
+            yield f"ws://127.0.0.1:{port}/ws/rag"
+        finally:
+            server.should_exit = True
+            thread.join(timeout=10)
+            if thread.is_alive():
+                raise RuntimeError("ASGI shutdown failed")
 
 
 def client(url, origin="http://127.0.0.1:8765"):
@@ -44,8 +58,8 @@ def submit(ws, question, consent=True):
 
 class ServerTests(unittest.TestCase):
     def test_health(self):
-        client = create_app(Mock()).test_client()
-        self.assertEqual(client.get("/api/health").json["status"], "ok")
+        with TestClient(create_app()) as client:
+            self.assertEqual(client.get("/api/health").json()["status"], "ok")
 
     def test_origin(self):
         from websockets.exceptions import InvalidStatus

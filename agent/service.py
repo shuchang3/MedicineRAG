@@ -2,9 +2,10 @@
 import time
 import logging
 
-from threading import Event, RLock
+from threading import Event
 from langsmith import tracing_context
 from agent.graph.builder import build_agent
+from agent.tools.rag_tools import RAGTools
 
 
 logger = logging.getLogger(__name__)
@@ -14,12 +15,11 @@ class AgentService:
 
     def __init__(self, *, rag_tools=None):
 
-        # 整个 WebSocket 服务复用一个 Agent
-        self.agent = build_agent(rag_tools=rag_tools)
-        self._lock = RLock()
+        self.tools = rag_tools or RAGTools()
+        self.agent = build_agent(rag_tools=self.tools)
 
 
-    def stream(self, question, public_only=False):
+    def stream(self, question, public_only=False, *, stop_event=None):
 
         start = time.perf_counter()
 
@@ -53,9 +53,11 @@ class AgentService:
                 "citations": [],
             }
 
-            # 暂时串行执行，避免共享模型并发冲突
-            with self._lock, tracing_context(enabled=False):
-                stopped = Event()
+            # Request state and chains are isolated. Only shared retrievers need a lock.
+            with tracing_context(enabled=False):
+                stopped = stop_event if stop_event is not None else Event()
+                if stopped.is_set():
+                    return
                 updates = self.agent.stream(
                     initial_state, stream_mode=["custom", "values"],
                     config={"recursion_limit": 12, "configurable": {"stop_event": stopped}},
@@ -63,12 +65,15 @@ class AgentService:
                 result = {}
                 try:
                     for mode, value in updates:
+                        if stopped.is_set():
+                            return
                         if mode == "custom" and value.get("type") == "status":
                             yield value
                         elif mode == "values":
                             result = value
                 finally:
-                    stopped.set()
+                    if not result or not any(t.startswith("formatter") for t in result.get("trace", [])):
+                        stopped.set()
                     updates.close()
 
             tool = result.get("tool_result") or {}

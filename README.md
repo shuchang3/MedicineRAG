@@ -2,7 +2,7 @@
 
 一个面向公开医学知识的检索问答与评测项目。LangGraph 主图负责输入检查、本地路由和结果发布。知识子图按证据覆盖情况决定是否补检，并在输出前校验引用。该项目用于工程演示和检索研究，不提供个体诊疗服务。
 
-[问答工作台](frontend/README.md) · [P5 消融实验](docs/langgraph_p5_evaluation.md) · [P6 重排对照](docs/langgraph_p6_evaluation.md) · [测试说明](docs/p83.md)
+[问答工作台](frontend/README.md) · [FastAPI 接口与测试](docs/p10.md) · [P5 消融实验](docs/langgraph_p5_evaluation.md) · [P6 重排对照](docs/langgraph_p6_evaluation.md) · [发布检查](docs/p83.md)
 
 ## 工作流
 
@@ -25,7 +25,7 @@ flowchart LR
 - **检索** — 本机 BGE-M3 生成 1024 维向量，pgvector 做相似度检索，Jieba 配合 PostgreSQL 全文检索，RRF 融合排序。可在本地评测中使用 BGE-Reranker-v2-M3。
 - **决策** — LangGraph 维护检索轮次、已支持要点与引用映射。最多改写一次。改写由本地规则完成，云端评估和生成使用审核原题。
 - **模型** — LangChain Core 组织提示词和结构化输出解析。DeepSeek 负责证据评估、生成与逐句核验。模型返回的引用、原文片段还需通过本地检查。
-- **服务** — Flask 和 WebSocket 接入主图。每次请求独立维护状态，复用模型实例，串行执行本机推理。先推送阶段事件，校验完成后再返回回答。
+- **服务** — FastAPI 和 Pydantic 统一处理 REST、SSE 和 WebSocket。每次请求独立维护状态。同步图在线程池执行，共享检索器单独加锁，等待模型响应期间可并发处理其他请求。先推送阶段事件，校验完成后再发布回答。
 
 ## 快速启动
 
@@ -57,7 +57,9 @@ make local
 make serve
 ```
 
-服务监听 `127.0.0.1:8765`。打开 [健康检查](http://127.0.0.1:8765/api/health) 或 [简易调试页](http://127.0.0.1:8765/)。在另一个终端进入 frontend 执行 `npm ci` 和 `npm run dev`，访问 [本地工作台](http://127.0.0.1:5173/)，选择「本地实时」。GitHub Pages 只提供归档回放。
+服务监听 `127.0.0.1:8765`。打开 [Swagger UI](http://127.0.0.1:8765/docs)、[健康检查](http://127.0.0.1:8765/api/health) 或 [简易调试页](http://127.0.0.1:8765/)。在另一个终端进入 frontend 执行 `npm ci` 和 `npm run dev`，访问 [本地工作台](http://127.0.0.1:5173/)，选择「本地实时」。GitHub Pages 只提供归档回放。
+
+仅使用本机扩展库可执行 `RAG_P6_LOCAL=1 make serve`。运行 `make api-test` 检查协议和并发，`make api-local` 验证真实本地 REST 与 SSE。`make live` 会通过 WebSocket 发起一次付费的 DeepSeek 闭环测试。详见 [P10 接口文档](docs/p10.md)。
 
 ### 从空数据库启动
 

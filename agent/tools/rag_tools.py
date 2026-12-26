@@ -34,6 +34,50 @@ class RAGTools:
             return self.local_service.questions
         return self.knowledge_service.approved_questions
 
+    def warmup(self):
+        """Load weights on the inference worker without making model API calls."""
+        if self.agentic_enabled and self.local_mode:
+            local = self.local_service
+            with local.lock:
+                searcher = local.searchers["hybrid"]
+                searcher.get_embedder()
+                if self.local_rerank:
+                    searcher.get_reranker()
+        else:
+            service = self.knowledge_service
+            with service.retrieval_lock:
+                service.retriever.get_embedder()
+                if not self.agentic_enabled and service.retriever.method == "rerank":
+                    service.retriever.get_reranker()
+
+    def model_state(self):
+        # Do not load weights, access the DB or wait for inference on health checks.
+        local, service = self._local, self._knowledge
+        searchers = list(local.searchers.values()) if local else []
+        if service:
+            searchers.append(service.retriever)
+        return {
+            "embedding_loaded": any(s.embedder is not None for s in searchers),
+            "reranker_loaded": any(s.reranker is not None for s in searchers),
+        }
+
+    def close(self):
+        # Called after all worker threads have drained.
+        with self._lock:
+            self._local = self._knowledge = None
+
+    def retrieve(self, question, strategy, top_k):
+        """Read-only retrieval for already admitted public questions."""
+        if self.agentic_enabled and self.local_mode:
+            from rag.context import ContextBuilder
+            local = self.local_service
+            result = local.search(question, strategy)
+            return ContextBuilder().build(result.documents, local.docs)[:top_k]
+        from rag.agentic.retrieval import KnowledgeRetriever
+        service = self.knowledge_service
+        result = KnowledgeRetriever(service).search(question, strategy)
+        return service.context_builder.build(result.documents, service.approved_documents)[:top_k]
+
     @property
     def local_service(self):
         with self._lock:
