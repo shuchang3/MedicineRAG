@@ -1,4 +1,5 @@
 """Check tracked, staged and non-ignored candidate files without logging matched text."""
+import hashlib
 import re
 import subprocess
 import sys
@@ -7,6 +8,11 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
+# Only these reviewed README screenshots may contain binary data.
+SCREENSHOT_SHA256 = {
+    "docs/images/local-citations.png": "ae6f28d69bffbfe5d2e1a1e7b3fb11894015e434e319cbfa4789dfe58d5dcd18",
+    "docs/images/replay-abstention.png": "1f3d27ebe7b9930d34bddcef5e2157a20953cc3b7421eedb6f9cea1f2dca654f",
+}
 SAFE_DATA = {"knowledge_corpus.jsonl", "generation_questions.jsonl", "p5_local.jsonl",
              "p6_corpus.jsonl", "p6_questions.jsonl", "p6_challenge.jsonl"}
 DENIED = {"raw", "review", "results", "models", "weights", ".venv", "__pycache__", "node_modules"}
@@ -38,7 +44,10 @@ def check(name, data):
             or (path.suffix.lower() == ".sql" and name != "deploy/init.sql")
             or (name.startswith("evals/datasets/") and path.name not in SAFE_DATA)):
         yield "unexpected path"
-    if b"\x00" in data or len(data) > 5_000_000:
+    if name in SCREENSHOT_SHA256:
+        if hashlib.sha256(data).hexdigest() != SCREENSHOT_SHA256[name]:
+            yield "unreviewed screenshot"
+    elif b"\x00" in data or len(data) > 5_000_000:
         yield "binary or oversized file"
     if any(secret in data for secret in local_secrets()):
         yield "local credential value"
